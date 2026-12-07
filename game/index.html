@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starfall Survey — a space exploration game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="topbar">
+    <div class="gauges">
+      <div class="gauge"><span class="gauge-label">FUEL</span><div class="bar"><div id="fuel-bar" class="fill fuel"></div></div><span id="fuel-text" class="gauge-value">100%</span></div>
+      <div class="gauge"><span class="gauge-label">HULL</span><div class="bar"><div id="hull-bar" class="fill hull"></div></div><span id="hull-text" class="gauge-value">100%</span></div>
+    </div>
+    <div class="stats">
+      <span>DATA <b id="data-text">0</b></span>
+      <span>ORE <b id="ore-text">0</b></span>
+      <span>CREDITS <b id="credit-text">0</b></span>
+      <span>TIME <b id="clock-text">00:00</b></span>
+      <span>SURVEY <b id="survey-text">0 / 5</b></span>
+    </div>
+    <canvas id="minimap" width="190" height="140"></canvas>
+  </div>
+
+  <div id="log-panel">
+    <div class="log-title">MISSION LOG</div>
+    <div id="log"></div>
+  </div>
+
+  <div id="prompt"></div>
+
+  <div id="title-screen" class="overlay">
+    <h1>STARFALL SURVEY</h1>
+    <p class="tagline">Five planets. One ship. A tank of fuel that will not last forever.</p>
+    <p class="brief">Pilot the survey ship across a seeded star system. Hold <b>SPACE</b> near a planet to scan it,
+      scoop fuel near the sun, grab drifting fuel cells, and dodge the asteroid belt.
+      Survey all five planets — and the anomaly they call The Maw — to complete the mission.</p>
+    <div class="controls">
+      <span><b>&larr; &rarr;</b> steer</span>
+      <span><b>&uarr;</b> thrust</span>
+      <span><b>&darr;</b> brake</span>
+      <span><b>SPACE</b> scan</span>
+      <span><b>P</b> pause</span>
+    </div>
+    <button id="start-btn">LAUNCH SURVEY</button>
+  </div>
+
+  <div id="end-screen" class="overlay hidden">
+    <h1 id="end-title">SURVEY COMPLETE</h1>
+    <div id="end-stats"></div>
+    <button id="again-btn">FLY AGAIN</button>
+  </div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
